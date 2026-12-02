@@ -4,6 +4,7 @@ import { Mail, Phone, Store, Users } from "lucide-react";
 import { AdminShell } from "@/components/dashboard";
 import { EmptyState } from "@/components/empty-state";
 import { ROLES, dateLabel, roleLabel, type Role } from "@/lib/domain";
+import { requireViewer } from "@/lib/auth";
 import { getAccounts } from "@/lib/db/queries";
 import { cn } from "@/lib/utils";
 
@@ -13,6 +14,7 @@ const PAGE_SIZE = 10;
 const roleClass: Record<Role, string> = { consumidor: "status-neutral", establecimiento: "status-amber", administrador: "status-green" };
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ rol?: string; pagina?: string }> }) {
+  await requireViewer(["administrador"], "/admin/usuarios");
   const { rol, pagina } = await searchParams;
   const accounts = await getAccounts();
   const role = ROLES.find((item) => item === rol);

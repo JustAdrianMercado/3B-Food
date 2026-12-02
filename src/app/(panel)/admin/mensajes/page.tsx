@@ -3,11 +3,13 @@ import { Mail } from "lucide-react";
 import { AdminShell } from "@/components/dashboard";
 import { EmptyState } from "@/components/empty-state";
 import { dateLabel, timeLabel } from "@/lib/domain";
+import { requireViewer } from "@/lib/auth";
 import { getContactMessages } from "@/lib/db/queries";
 
 export const metadata: Metadata = { title: "Administración · Mensajes" };
 
 export default async function Page() {
+  await requireViewer(["administrador"], "/admin/mensajes");
   const messages = await getContactMessages();
   return <AdminShell eyebrow="ADMINISTRACIÓN" title="Mensajes de contacto." description="Consultas y sugerencias enviadas desde la página de contacto.">
     {messages.length ? <div className="inbox-list">{messages.map((item) => <article key={item.id} className="inbox-card">

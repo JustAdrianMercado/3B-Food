@@ -93,6 +93,16 @@ test("cada rol solo entra a su espacio", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Usuarios y roles");
 });
 
+test("sin sesión no se obtienen cuentas ni mensajes aunque se pida solo la página", async ({ request }) => {
+  const segment = (name: string, child?: unknown): unknown[] => [name, child ? { children: child } : {}];
+  const state = encodeURIComponent(JSON.stringify(segment("", segment("(panel)", segment("admin", segment("historial", segment("__PAGE__")))))));
+  for (const path of ["/admin/usuarios", "/admin/mensajes"]) {
+    const response = await request.get(path, { headers: { RSC: "1", "Next-Router-State-Tree": state }, maxRedirects: 0 });
+    const body = await response.text();
+    expect(body, path).not.toMatch(/@(ecorescate|correo)[.]bo/);
+  }
+});
+
 test("cancelar devuelve las existencias y conserva la reserva en el historial", async ({ page }) => {
   await signIn(page, ACCOUNTS.customer, "/ofertas/pan-artesanal");
   await page.goto("/ofertas/pan-artesanal");

@@ -113,8 +113,17 @@ export interface ContactMessage { id: string; name: string; email: string; subje
 
 export interface Account { id: string; name: string; email: string; phone: string | null; role: Role; establishment: string | null; createdAt: string; reservations: number }
 
+/**
+ * Guards reads that only administrators may see. The check lives next to the data because a layout does not
+ * stop its pages from being rendered (and sent) on their own.
+ */
+async function requireAdministrator(): Promise<void> {
+  if (!canUseArea("admin", await getViewer())) throw new Error("Acceso no autorizado.");
+}
+
 export async function getAccounts(): Promise<Account[]> {
   await connection();
+  await requireAdministrator();
   const db = getDb();
   const [userRows, establishmentRows, reservationRows] = await Promise.all([
     db.from("users").select("id, name, email, phone, role, establishment_id, created_at").order("created_at", { ascending: false }).limit(1000),
@@ -133,6 +142,7 @@ export async function getAccounts(): Promise<Account[]> {
 
 export async function getContactMessages(): Promise<ContactMessage[]> {
   await connection();
+  await requireAdministrator();
   const rows = check(await getDb().from("contact_messages").select("*").order("created_at", { ascending: false }).limit(500), "los mensajes");
   return rows.map((row) => ({ id: row.id, name: row.name, email: row.email, subject: row.subject, message: row.message, createdAt: new Date(row.created_at).toISOString() }));
 }
