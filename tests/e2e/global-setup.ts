@@ -7,5 +7,5 @@ import { execFileSync } from "node:child_process";
  */
 export default function globalSetup() {
   if (process.env.E2E_RESEED === "0") return;
-  execFileSync(process.execPath, ["--env-file=.env.local", "--import", "tsx", "scripts/db-seed.ts"], { stdio: "inherit" });
+  execFileSync(process.execPath, ["--env-file=.env.local", "--env-file=.env.seed", "--import", "tsx", "scripts/db-seed.ts"], { stdio: "inherit" });
 }

@@ -1,6 +1,8 @@
 import { defineConfig } from "@playwright/test";
 import { existsSync } from "node:fs";
 
+if (existsSync(".env.seed")) process.loadEnvFile(".env.seed");
+
 const edge = "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe";
 const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || (existsSync(edge) ? edge : undefined);
 const baseURL = process.env.PLAYWRIGHT_BASE_URL || "http://localhost:3100";

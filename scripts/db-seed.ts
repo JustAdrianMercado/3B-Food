@@ -1,15 +1,15 @@
 import { hashPassword } from "../src/lib/password";
-import { SEED_PASSWORD, accounts, contactMessages, createSeed, reservationOwner } from "../src/lib/seed";
+import { accounts, contactMessages, createSeed, reservationOwner, seedPassword } from "../src/lib/seed";
 import { connect } from "./db";
 
 /**
  * Replaces establishments, accounts, offers, reservations, history and contact messages with the initial data
- * (dates relative to now). Every account starts with the password in SEED_PASSWORD.
+ * (dates relative to now). Passwords come from .env.seed.
  */
 async function main() {
   const now = Date.now();
   const state = createSeed(now);
-  const hashes = await Promise.all(accounts.map(() => hashPassword(SEED_PASSWORD)));
+  const hashes = await Promise.all(accounts.map((account) => hashPassword(seedPassword(account.role))));
   const client = await connect();
   try {
     await client.query("begin");

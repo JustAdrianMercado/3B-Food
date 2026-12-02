@@ -4,7 +4,7 @@ Sitio: **https://ecorescate-chi.vercel.app** (producción en Vercel, base de dat
 
 ## Cuentas para la demostración
 
-Todas usan la contraseña `Rescate2026`.
+Las contraseñas están en el archivo local `.env.seed`, que no se sube a GitHub.
 
 | Rol | Correo | Para mostrar |
 | --- | --- | --- |

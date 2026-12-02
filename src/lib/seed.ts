@@ -1,7 +1,15 @@
 import { type SiteState, type Establishment, type Category, type Lot, type Movement, type Reservation, type Role, type Unit, localDate } from "./domain";
 
-/** Password shared by the initial accounts (change it after the first sign-in). */
-export const SEED_PASSWORD = "Rescate2026";
+/**
+ * Passwords of the initial accounts. They come from the environment (.env.seed, never committed): the administrator
+ * has its own and the other sample accounts share one.
+ */
+export function seedPassword(role: Role): string {
+  const name = role === "administrador" ? "SEED_ADMIN_PASSWORD" : "SEED_PASSWORD";
+  const value = process.env[name] ?? "";
+  if (value.length < 12) throw new Error(`Falta ${name} (12 caracteres o más) en .env.seed.`);
+  return value;
+}
 
 export const establishments: readonly Establishment[] = [
   { id: "est-espiga", slug: "la-espiga-de-tupuraya", name: "La Espiga de Tupuraya", type: "Restaurante", zone: "Tupuraya", address: "Av. Pando 1245, zona Tupuraya, Cochabamba", description: "Panadería y cafetería de barrio con producción artesanal diaria. Al final de la tarde ofrece el pan y la repostería que no se vendió durante el día.", openingHours: "Lunes a sábado, 07:00–20:30", initials: "LE", color: "#e5b07b" },

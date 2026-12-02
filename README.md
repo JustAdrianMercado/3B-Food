@@ -23,7 +23,7 @@ Sitio web para encontrar, reservar y retirar excedentes alimentarios aptos para 
 
 - Contraseñas con `scrypt` (sal aleatoria). La sesión es un token aleatorio en una cookie `httpOnly` (`eco_session`); en la base solo se guarda su hash SHA-256 (`sessions`).
 - Los layouts de `/panel` y `/admin` y la página `/mis-reservas` verifican el rol en el servidor; cada Server Action vuelve a comprobarlo. Las funciones SQL validan que quien reserva sea una cuenta de cliente y que quien cancela sea el titular o el establecimiento.
-- `npm run db:seed` crea las cuentas iniciales con la contraseña `SEED_PASSWORD` de `src/lib/seed.ts`:
+- `npm run db:seed` crea las cuentas iniciales. Sus contraseñas están en `.env.seed` (copia `.env.example`; nunca se sube a Git). `npm run db:passwords` las cambia sin tocar otros datos:
 
 | Rol | Correo |
 | --- | --- |

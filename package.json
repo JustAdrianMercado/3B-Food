@@ -16,7 +16,8 @@
     "test:db": "node --env-file=.env.local --import tsx --test tests/db.test.ts",
     "test:e2e": "playwright test",
     "db:migrate": "node --env-file=.env.local --import tsx scripts/db-migrate.ts",
-    "db:seed": "node --env-file=.env.local --import tsx scripts/db-seed.ts",
+    "db:seed": "node --env-file=.env.local --env-file=.env.seed --import tsx scripts/db-seed.ts",
+    "db:passwords": "node --env-file=.env.local --env-file=.env.seed --import tsx scripts/db-passwords.ts",
     "assets": "node scripts/fetch-assets.mjs"
   },
   "engines": {
